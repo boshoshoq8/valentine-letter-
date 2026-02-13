@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Letter</title>
+
+<style>
+body {
+    margin: 0;
+    background-color: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+}
+
+/* Floating Hearts */
+.heart {
+    position: absolute;
+    color: red;
+    font-size: 20px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+}
+
+/* Envelope Container */
+.container {
+    position: relative;
+    cursor: pointer;
+    animation: shake 2s infinite;
+}
+
+@keyframes shake {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(2deg); }
+    75% { transform: rotate(-2deg); }
+}
+
+.envelope {
+    width: 260px;
+    height: 160px;
+    background: #b30000;
+    position: relative;
+    border-radius: 6px;
+}
+
+.flap {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 130px solid transparent;
+    border-right: 130px solid transparent;
+    border-bottom: 95px solid #800000;
+    top: -95px;
+    transition: 0.8s;
+    transform-origin: bottom;
+}
+
+.letter {
+    position: absolute;
+    width: 230px;
+    height: 140px;
+    background: white;
+    top: 10px;
+    left: 15px;
+    padding: 15px;
+    box-sizing: border-box;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.6;
+    transition: 0.8s;
+    transform: translateY(0);
+    opacity: 0;
+    border-radius: 5px;
+}
+
+.open .flap {
+    transform: rotateX(180deg);
+}
+
+.open .letter {
+    transform: translateY(-140px);
+    opacity: 1;
+}
+
+/* Stop shake after open */
+.open {
+    animation: none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container" onclick="openEnvelope()">
+    <div class="flap"></div>
+    <div class="envelope"></div>
+    <div class="letter">
+        <h3>Happy Valentine's Day ❤️</h3>
+        <p>
+            My love,<br><br>
+            You are the most beautiful thing that ever happened to me.  
+            Your smile lights up my darkest days,  
+            and your love makes my heart feel complete.  
+            I choose you today, tomorrow, and forever.  
+            <br><br>
+            Forever yours ❤️
+        </p>
+    </div>
+</div>
+
+<script>
+function openEnvelope() {
+    document.querySelector(".container").classList.toggle("open");
+}
+
+/* Create Floating Hearts */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
